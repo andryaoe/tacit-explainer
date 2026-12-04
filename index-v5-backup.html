@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101813">
+<meta name="description" content="Explore Tacit's Bitcoin-native confidential assets, Ethereum private pool and zero-knowledge reflection.">
+<meta property="og:title" content="Tacit Protocol Explorer">
+<meta property="og:description" content="Privacy, explained. POIDH Bounty #1578.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.svg">
+<title>Tacit — Protocol Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <a class="logo" href="#">
+    <span class="logo-icon">T</span>
+    <span>TACIT<span class="green">.</span><small>PROTOCOL EXPLORER</small></span>
+  </a>
+
+  <div class="side-label">WORKSPACE</div>
+  <nav class="side-nav">
+    <button class="nav-item active" data-tab="overview">
+      <span>◫</span> Overview
+    </button>
+    <button class="nav-item" data-tab="architecture">
+      <span>⌘</span> Architecture
+    </button>
+    <button class="nav-item" data-tab="privacy">
+      <span>◉</span> Privacy model
+    </button>
+    <button class="nav-item" data-tab="assets">
+      <span>◇</span> Assets & DeFi
+    </button>
+    <button class="nav-item" data-tab="sources">
+      <span>↗</span> Documentation
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-card">
+      <span class="live-dot"></span>
+      <strong>PROTOCOL GUIDE</strong>
+      <p>Independent educational resource</p>
+    </div>
+    <a class="bounty-link" href="https://poidh.xyz/base/bounty/1578" target="_blank" rel="noopener">
+      POIDH BOUNTY #1578 ↗
+    </a>
+    <div class="side-footer">TACIT EXPLORER · 2026</div>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div class="mobile-brand">
+    <span class="logo-icon">T</span> TACIT<span class="green">.</span>
+  </div>
+  <div class="breadcrumb">PROTOCOL <span>/</span> <strong id="crumb">Overview</strong></div>
+  <a href="https://tacit.finance" target="_blank" rel="noopener" class="official-link">
+    Official website ↗
+  </a>
+</header>
+
+<div class="content">
+
+<!-- OVERVIEW -->
+<section class="panel active" id="overview">
+
+  <div class="hero-card">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> CONFIDENTIAL FINANCE ECOSYSTEM</div>
+      <h1>Privacy,<br>engineered to<br><span>be verifiable.</span></h1>
+      <p>
+        A new approach to confidential assets and private DeFi.
+        Built around Bitcoin, extended to Ethereum, verified with
+        zero-knowledge proofs.
+      </p>
+      <button class="primary-btn" data-go="architecture">
+        Explore architecture <span>→</span>
+      </button>
+    </div>
+    <div class="hero-art" aria-label="Abstract connected protocol nodes">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit orbit-three"></div>
+      <div class="orbit-center">T</div>
+      <div class="orbit-node node-one">₿</div>
+      <div class="orbit-node node-two">◆</div>
+      <div class="orbit-node node-three">◎</div>
+      <div class="orbit-caption">PROOF · PRIVACY · SETTLEMENT</div>
+    </div>
+    <div class="hero-index">01 / PROTOCOL OVERVIEW</div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-label">ORIGIN NETWORK</span>
+      <strong>Bitcoin</strong>
+      <small>Native asset layer</small>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">CONFIDENTIAL ZONE</span>
+      <strong>Ethereum</strong>
+      <small>Private programmable pool</small>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">VERIFICATION</span>
+      <strong>SP1 ZK</strong>
+      <small>Proof-based reflection</small>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">NATIVE TOKEN</span>
+      <strong>21M TAC</strong>
+      <small>Fixed Bitcoin issuance</small>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div>
+      <span class="eyebrow">SYSTEM OVERVIEW</span>
+      <h2>One protocol. Distinct layers.</h2>
+    </div>
+    <button class="text-btn" data-go="architecture">View architecture →</button>
+  </div>
+
+  <div class="overview-grid">
+    <article class="overview-card btc-card">
+      <div class="card-top"><span class="chain-icon">₿</span><span class="pill">LAYER 01</span></div>
+      <span class="eyebrow">BITCOIN METAPROTOCOL</span>
+      <h3>Assets born<br>on Bitcoin.</h3>
+      <p>Taproot envelopes, confidential amounts and independently indexed state.</p>
+      <button class="card-link" data-go="architecture">Explore layer →</button>
+    </article>
+    <article class="overview-card eth-card">
+      <div class="card-top"><span class="chain-icon">◆</span><span class="pill">LAYER 02</span></div>
+      <span class="eyebrow">ETHEREUM CONFIDENTIAL POOL</span>
+      <h3>Private finance.<br>On-chain.</h3>
+      <p>Confidential notes, private transfers, swaps, collateral and liquidity.</p>
+      <button class="card-link" data-go="architecture">Explore layer →</button>
+    </article>
+    <article class="overview-card rollup-card">
+      <div class="card-top"><span class="chain-icon">◎</span><span class="pill">SEPARATE ROLLUP</span></div>
+      <span class="eyebrow">TACIT CHAIN</span>
+      <h3>Payments with<br>zero knowledge.</h3>
+      <p>A separate validity rollup for private TAC payments, settled on Ethereum.</p>
+      <button class="card-link" data-go="architecture">Explore layer →</button>
+    </article>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon">i</span>
+    <div><strong>Understand the distinction</strong>
+      <p>Bitcoin and Ethereum exchange verifiable state through reflection. Tacit Chain is a separate payment rollup that connects to the confidential pool through wrapping.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="panel" id="architecture">
+  <div class="page-heading">
+    <span class="eyebrow">01 / SYSTEM DESIGN</span>
+    <h1>Protocol <span>architecture.</span></h1>
+    <p>Explore the layers, their responsibilities and how verifiable state moves between them.</p>
+  </div>
+
+  <div class="tab-strip" role="tablist" aria-label="Protocol components">
+    <button class="component-tab selected" data-component="bitcoin">₿ Bitcoin</button>
+    <button class="component-tab" data-component="ethereum">◆ Ethereum</button>
+    <button class="component-tab" data-component="reflection">↔ Reflection</button>
+    <button class="component-tab" data-component="tacit">◎ Tacit Chain</button>
+  </div>
+
+  <div class="component-view" id="component-view">
+    <div class="component-visual bitcoin-visual">
+      <span class="visual-symbol">₿</span>
+      <span class="visual-caption">BITCOIN LAYER 1</span>
+      <div class="visual-track"><span></span></div>
+      <span class="visual-bottom">TAPROOT · UTXO · COMMITMENTS</span>
+    </div>
+    <div class="component-info">
+      <span class="eyebrow" id="component-label">LAYER 01 / BITCOIN</span>
+      <h2 id="component-title">The asset layer.</h2>
+      <p id="component-description">Tacit uses Bitcoin transactions as the foundation for issuing and transferring confidential assets.</p>
+      <div class="feature-list" id="component-features">
+        <div><span>01</span><strong>Taproot envelopes</strong></div>
+        <div><span>02</span><strong>Pedersen commitments</strong></div>
+        <div><span>03</span><strong>Range proofs & kernels</strong></div>
+        <div><span>04</span><strong>Independent indexers</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title compact">
+    <div><span class="eyebrow">STATE TRANSITION</span><h2>How the pieces connect.</h2></div>
+  </div>
+
+  <div class="flow-board">
+    <div class="flow-node">
+      <span>₿</span><strong>Bitcoin</strong><small>Envelope state</small>
+    </div>
+    <div class="flow-arrow">
+      <span>SP1 PROOF →</span><i></i>
+    </div>
+    <div class="flow-node">
+      <span>◆</span><strong>Ethereum</strong><small>Confidential pool</small>
+    </div>
+    <div class="flow-arrow reverse">
+      <span>← SP1 PROOF</span><i></i>
+    </div>
+    <div class="flow-node">
+      <span>₿</span><strong>Bitcoin</strong><small>Reflected state</small>
+    </div>
+  </div>
+  <p class="diagram-note">Conceptual reflection path. Proofs verify chain state in both directions; this is not a conventional multisig bridge.</p>
+<!-- PROOF FLOW SIMULATOR -->
+  <div class="proof-lab">
+    <div class="proof-lab-header">
+      <div>
+        <span class="eyebrow">INTERACTIVE PROTOCOL MODEL</span>
+        <h3>Proof flow simulator<span class="green">.</span></h3>
+        <p>See how protocol components participate in a verification flow.</p>
+      </div>
+      <span class="simulation-badge"><span></span> SIMULATION</span>
+    </div>
+
+    <div class="proof-controls">
+      <button class="proof-mode selected" data-proof-mode="btc-eth">Bitcoin → Ethereum</button>
+      <button class="proof-mode" data-proof-mode="eth-btc">Ethereum → Bitcoin</button>
+      <button class="proof-mode" data-proof-mode="tacit">Tacit Chain</button>
+    </div>
+
+    <div class="proof-stage" id="proof-stage">
+      <div class="proof-node" data-proof-node="source">
+        <span class="proof-node-icon" id="proof-source-icon">₿</span>
+        <strong id="proof-source-name">Bitcoin</strong>
+        <small id="proof-source-desc">Source state</small>
+        <span class="proof-node-status">SOURCE</span>
+      </div>
+
+      <div class="proof-connector">
+        <span class="connector-label" id="proof-link-one">STATE DATA</span>
+        <div class="connector-line"><i></i></div>
+      </div>
+
+      <div class="proof-node prover-node" data-proof-node="prover">
+        <span class="proof-node-icon">◈</span>
+        <strong id="proof-middle-name">SP1 Prover</strong>
+        <small id="proof-middle-desc">Proof generation</small>
+        <span class="proof-node-status">PROVER</span>
+      </div>
+
+      <div class="proof-connector">
+        <span class="connector-label" id="proof-link-two">ZK PROOF</span>
+        <div class="connector-line"><i></i></div>
+      </div>
+
+      <div class="proof-node" data-proof-node="destination">
+        <span class="proof-node-icon" id="proof-destination-icon">◆</span>
+        <strong id="proof-destination-name">Ethereum</strong>
+        <small id="proof-destination-desc">Verification</small>
+        <span class="proof-node-status">DESTINATION</span>
+      </div>
+    </div>
+
+    <div class="proof-progress">
+      <div class="proof-progress-track">
+        <span id="proof-progress-bar"></span>
+      </div>
+      <div class="proof-progress-meta">
+        <span id="proof-status">Ready to simulate</span>
+        <span id="proof-step-count">0 / 4</span>
+      </div>
+    </div>
+
+    <div class="proof-explanation" aria-live="polite">
+      <span class="proof-explanation-icon" id="proof-explanation-icon">◎</span>
+      <div>
+        <strong id="proof-explanation-title">Ready for verification</strong>
+        <p id="proof-explanation-text">Choose a flow above, then run the simulation to explore the conceptual verification process.</p>
+      </div>
+    </div>
+
+    <div class="proof-actions">
+      <button class="primary-btn" id="run-proof">Run simulation <span>→</span></button>
+      <button class="proof-reset" id="reset-proof">Reset</button>
+    </div>
+  </div>
+<!-- TRANSACTION JOURNEY — PROTOTYPE 5 -->
+<div class="journey-lab">
+
+  <div class="journey-heading">
+    <div>
+      <span class="eyebrow">INTERACTIVE TRANSACTION MODEL</span>
+      <h3>Transaction journey<span class="green">.</span></h3>
+      <p>Follow a conceptual private payment through Tacit Chain.</p>
+    </div>
+    <span class="journey-live"><i></i> INTERACTIVE</span>
+  </div>
+
+  <div class="journey-track">
+    <div class="journey-track-line">
+      <span id="journey-track-progress"></span>
+    </div>
+
+    <button class="journey-step active" data-journey-step="0">
+      <span class="journey-step-number">01</span>
+      <span class="journey-step-icon">◉</span>
+      <strong>Create</strong>
+      <small>Payment</small>
+    </button>
+
+    <button class="journey-step" data-journey-step="1">
+      <span class="journey-step-number">02</span>
+      <span class="journey-step-icon">◈</span>
+      <strong>Commit</strong>
+      <small>Private note</small>
+    </button>
+
+    <button class="journey-step" data-journey-step="2">
+      <span class="journey-step-number">03</span>
+      <span class="journey-step-icon">⌗</span>
+      <strong>Prove</strong>
+      <small>Halo2</small>
+    </button>
+
+    <button class="journey-step" data-journey-step="3">
+      <span class="journey-step-number">04</span>
+      <span class="journey-step-icon">◉</span>
+      <strong>Aggregate</strong>
+      <small>SP1</small>
+    </button>
+
+    <button class="journey-step" data-journey-step="4">
+      <span class="journey-step-number">05</span>
+      <span class="journey-step-icon">◆</span>
+      <strong>Verify</strong>
+      <small>Ethereum</small>
+    </button>
+  </div>
+
+  <div class="journey-display">
+    <div class="journey-visual">
+      <div class="journey-orbit orbit-one"></div>
+      <div class="journey-orbit orbit-two"></div>
+      <div class="journey-core" id="journey-core">
+        <span id="journey-core-icon">◉</span>
+      </div>
+      <div class="journey-particle particle-one"></div>
+      <div class="journey-particle particle-two"></div>
+      <div class="journey-particle particle-three"></div>
+      <span class="journey-visual-label" id="journey-visual-label">
+        PAYMENT REQUEST
+      </span>
+    </div>
+
+    <div class="journey-info">
+      <div class="journey-info-top">
+        <span id="journey-stage-label">STAGE 01 / 05</span>
+        <span class="journey-status" id="journey-status">READY</span>
+      </div>
+
+      <h4 id="journey-title">Create a private payment</h4>
+
+      <p id="journey-description">
+        A user initiates a private TAC payment. The transaction enters
+        the Tacit Chain payment workflow.
+      </p>
+
+      <div class="journey-fact">
+        <span>WHAT HAPPENS</span>
+        <strong id="journey-fact">
+          The payment is prepared for private execution.
+        </strong>
+      </div>
+
+      <div class="journey-fact">
+        <span>PROTOCOL COMPONENT</span>
+        <strong id="journey-component">Tacit Chain</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="journey-progress-meta">
+    <span id="journey-progress-label">Journey progress</span>
+    <strong id="journey-progress-count">1 / 5</strong>
+  </div>
+
+  <div class="journey-progress-bar">
+    <span id="journey-progress-fill"></span>
+  </div>
+
+  <div class="journey-controls">
+    <button id="journey-prev" class="journey-secondary" disabled>
+      ← Previous
+    </button>
+    <button id="journey-play" class="journey-primary">
+      Auto play <span>▶</span>
+    </button>
+    <button id="journey-next" class="journey-secondary">
+      Next →
+    </button>
+    <button id="journey-reset" class="journey-reset">
+      Reset
+    </button>
+  </div>
+
+  <div class="journey-note">
+    <span>ⓘ</span>
+    <p>
+      Conceptual educational simulation. It does not submit a real
+      transaction, generate a cryptographic proof, or connect to a live network.
+    </p>
+  </div>
+</div>
+  <div class="chain-detail">
+    <div class="chain-detail-icon">◎</div>
+    <div>
+      <span class="eyebrow">A SEPARATE EXECUTION ENVIRONMENT</span>
+      <h3>Tacit Chain</h3>
+      <p>Individual Halo2 spend proofs are checked in batches by an SP1 block program. TacitBlocks verifies the resulting block proof on Ethereum. Value can move between the chain and the confidential pool through wrap operations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="panel" id="privacy">
+  <div class="page-heading">
+    <span class="eyebrow">02 / PRIVACY MODEL</span>
+    <h1>Private does not<br>mean <span>invisible.</span></h1>
+    <p>Understand the boundary between confidential information and public blockchain data.</p>
+  </div>
+
+  <div class="privacy-summary">
+    <div><strong>Hidden</strong><span>Amounts & selected linkages</span></div>
+    <div><strong>Public</strong><span>Addresses, asset IDs & boundaries</span></div>
+  </div>
+
+  <div class="privacy-switch">
+    <button class="privacy-tab selected" data-privacy="hidden">◉ Protected data</button>
+    <button class="privacy-tab" data-privacy="public">↗ Public data</button>
+  </div>
+
+  <div class="privacy-display" id="privacy-display">
+    <div class="privacy-icon">◉</div>
+    <div>
+      <span class="eyebrow" id="privacy-label">PROTECTED INFORMATION</span>
+      <h2 id="privacy-title">What stays confidential?</h2>
+      <div class="privacy-items" id="privacy-items">
+        <div><span>✓</span> Confidential transfer amounts</div>
+        <div><span>✓</span> Private note spend linkages</div>
+        <div><span>✓</span> Stealth recipient identity</div>
+        <div><span>✓</span> Hidden trade sizes in supported blind batches</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <span class="callout-icon">!</span>
+    <div><strong>Privacy has boundaries</strong>
+      <p>Whoever proves a batch can see its witness. Deposits, withdrawals, public reserves, Bitcoin addresses and other metadata may reveal information. Some operations have different privacy properties.</p>
+    </div>
+  </div>
+
+  <div class="section-title compact">
+    <div><span class="eyebrow">SECURITY ASSUMPTIONS</span><h2>What must be trusted?</h2></div>
+  </div>
+  <div class="assumption-grid">
+    <div><strong>Chain consensus</strong><p>Bitcoin proof-of-work and Ethereum finality.</p></div>
+    <div><strong>Cryptography</strong><p>SP1, Groth16, Halo2 and their underlying assumptions.</p></div>
+    <div><strong>Prover liveness</strong><p>Reflection progresses when someone submits proofs.</p></div>
+    <div><strong>External dependencies</strong><p>Some collateral and oracle functions have separate governance and price-feed assumptions.</p></div>
+  </div>
+</section>
+
+<!-- ASSETS -->
+<section class="panel" id="assets">
+  <div class="page-heading">
+    <span class="eyebrow">03 / ECONOMIC LAYER</span>
+    <h1>Assets & <span>DeFi.</span></h1>
+    <p>Explore the native token, confidential assets and the financial operations supported by the protocol.</p>
+  </div>
+
+  <div class="token-feature">
+    <div>
+      <span class="eyebrow">NATIVE PROTOCOL ASSET</span>
+      <h2>TAC<span class="green">.</span></h2>
+      <p>Born on Bitcoin. Fixed supply. Used across Tacit's confidential finance ecosystem.</p>
+    </div>
+    <div class="token-number">
+      <strong>21,000,000</strong>
+      <span>FIXED TOTAL SUPPLY</span>
+    </div>
+  </div>
+
+  <div class="asset-cards">
+    <article><span class="asset-code">₿</span><span class="eyebrow">BITCOIN-RELATED</span><h3>cBTC</h3><p>A confidential pool asset connected to Bitcoin exposure through Tacit's lock, mint and redemption mechanisms.</p></article>
+    <article><span class="asset-code">$</span><span class="eyebrow">COLLATERALIZED DEBT</span><h3>cUSD</h3><p>A dollar-denominated debt asset issued through the collateralized debt position system.</p></article>
+    <article><span class="asset-code">◆</span><span class="eyebrow">EVM ASSETS</span><h3>ETH & ERC-20</h3><p>Supported assets can be wrapped into confidential pool notes and used in private operations.</p></article>
+  </div>
+
+  <div class="section-title compact">
+    <div><span class="eyebrow">FINANCIAL CAPABILITIES</span><h2>What can users do?</h2></div>
+  </div>
+  <div class="defi-list">
+    <div><span>↗</span><div><strong>Private transfers</strong><p>Move confidential notes with hidden amounts.</p></div><b>01</b></div>
+    <div><span>⇄</span><div><strong>Swaps & liquidity</strong><p>AMM, atomic trades, OTC and supported blind batches.</p></div><b>02</b></div>
+    <div><span>◈</span><div><strong>Borrowing</strong><p>Collateralized debt positions and cUSD issuance.</p></div><b>03</b></div>
+    <div><span>⌁</span><div><strong>Farming</strong><p>Bond liquidity shares, harvest rewards and unbond.</p></div><b>04</b></div>
+    <div><span>◎</span><div><strong>Private TAC payments</strong><p>Use the separate Tacit Chain payment rollup.</p></div><b>05</b></div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon">i</span>
+    <div><strong>Gasless pool operations</strong><p>Ethereum confidential pool operations can be relayed without the user paying ETH gas directly. Relay fees are bound into the proof. Tacit Chain payments use TAC for fees.</p></div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="panel" id="sources">
+  <div class="page-heading">
+    <span class="eyebrow">04 / RESEARCH & REFERENCES</span>
+    <h1>Verify every <span>claim.</span></h1>
+    <p>Primary sources take priority. Consult the protocol specification and reference implementation for technical details.</p>
+  </div>
+
+  <div class="source-feature">
+    <span class="eyebrow">PRIMARY TECHNICAL REFERENCE</span>
+    <h2>Start with the specification.</h2>
+    <p>The normative description of the Bitcoin metaprotocol, confidential pool, reflection and security assumptions.</p>
+    <a href="https://github.com/z0r0z/tacit/blob/main/SPEC.md" target="_blank" rel="noopener">Read SPEC.md ↗</a>
+  </div>
+
+  <div class="source-list">
+    <a href="https://tacit.finance" target="_blank" rel="noopener"><span>01</span><div><strong>Tacit official website</strong><small>Project and live application</small></div><b>↗</b></a>
+    <a href="https://github.com/z0r0z/tacit" target="_blank" rel="noopener"><span>02</span><div><strong>GitHub repository</strong><small>Reference implementation</small></div><b>↗</b></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/SPEC.md" target="_blank" rel="noopener"><span>03</span><div><strong>Protocol specification</strong><small>Normative technical design</small></div><b>↗</b></a>
+    <a href="https://tacit.finance/tacit-v1" target="_blank" rel="noopener"><span>04</span><div><strong>Tacit V1 whitepaper</strong><small>Protocol overview</small></div><b>↗</b></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/docs/TAC.md" target="_blank" rel="noopener"><span>05</span><div><strong>TAC token documentation</strong><small>Supply and token roles</small></div><b>↗</b></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/docs/TACIT-BLOCKS.md" target="_blank" rel="noopener"><span>06</span><div><strong>Tacit Chain specification</strong><small>Private payment rollup</small></div><b>↗</b></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/docs/DEPLOYMENTS.md" target="_blank" rel="noopener"><span>07</span><div><strong>Contract deployments</strong><small>Addresses and verifying keys</small></div><b>↗</b></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/audit/AUDITS.md" target="_blank" rel="noopener"><span>08</span><div><strong>Security reviews</strong><small>Published audit references</small></div><b>↗</b></a>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Independent educational project</strong>
+    <p>This website is not an official Tacit product, wallet, financial service or investment recommendation. Features and deployment status should be verified against current primary documentation.</p>
+  </div>
+
+  <div class="submit-card">
+    <span class="eyebrow">ORIGINAL COMMUNITY BOUNTY</span>
+    <h3>Built for POIDH #1578</h3>
+    <a href="https://poidh.xyz/base/bounty/1578" target="_blank" rel="noopener">View original bounty ↗</a>
+  </div>
+<!-- KNOWLEDGE EXPLORER - PROTOTYPE 4 -->
+<div class="knowledge-explorer">
+
+  <div class="knowledge-header">
+    <div>
+      <span class="eyebrow">TACIT LEARNING CENTER</span>
+      <h3>Knowledge explorer<span class="green">.</span></h3>
+      <p>Explore the concepts behind Tacit's privacy and verification architecture.</p>
+    </div>
+    <div class="knowledge-count">
+      <strong id="knowledge-count">10</strong>
+      <span>CONCEPTS</span>
+    </div>
+  </div>
+
+  <div class="knowledge-search">
+    <span>⌕</span>
+    <input
+      type="search"
+      id="knowledge-search"
+      placeholder="Search concepts, proofs, privacy..."
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="knowledge-filters">
+    <button class="knowledge-filter active" data-category="all">All</button>
+    <button class="knowledge-filter" data-category="privacy">Privacy</button>
+    <button class="knowledge-filter" data-category="proofs">Proofs</button>
+    <button class="knowledge-filter" data-category="bitcoin">Bitcoin</button>
+    <button class="knowledge-filter" data-category="ethereum">Ethereum</button>
+    <button class="knowledge-filter" data-category="chain">Tacit Chain</button>
+  </div>
+
+  <div class="knowledge-layout">
+
+    <div class="knowledge-grid" id="knowledge-grid">
+
+      <button class="knowledge-card selected" data-concept="pedersen">
+        <span class="knowledge-card-icon">◈</span>
+        <span class="knowledge-card-category">PRIVACY</span>
+        <strong>Pedersen Commitments</strong>
+        <small>Commit to values without revealing them.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="range">
+        <span class="knowledge-card-icon">⌗</span>
+        <span class="knowledge-card-category">PROOFS</span>
+        <strong>Range Proofs</strong>
+        <small>Prove a value is within an allowed range.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="taproot">
+        <span class="knowledge-card-icon">₿</span>
+        <span class="knowledge-card-category">BITCOIN</span>
+        <strong>Taproot Envelopes</strong>
+        <small>Embed protocol data in Bitcoin transactions.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="sp1">
+        <span class="knowledge-card-icon">◉</span>
+        <span class="knowledge-card-category">PROOFS</span>
+        <strong>SP1</strong>
+        <small>Generate proofs of program execution.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="merkle">
+        <span class="knowledge-card-icon">⌘</span>
+        <span class="knowledge-card-category">PRIVACY</span>
+        <strong>Merkle Notes</strong>
+        <small>Represent private notes in a Merkle tree.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="reflection">
+        <span class="knowledge-card-icon">⇄</span>
+        <span class="knowledge-card-category">ETHEREUM</span>
+        <strong>Reflection</strong>
+        <small>Verify state between protocol environments.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="halo2">
+        <span class="knowledge-card-icon">◎</span>
+        <span class="knowledge-card-category">TACIT CHAIN</span>
+        <strong>Halo2</strong>
+        <small>Verify private payment spend proofs.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="tacitblocks">
+        <span class="knowledge-card-icon">◆</span>
+        <span class="knowledge-card-category">TACIT CHAIN</span>
+        <strong>TacitBlocks</strong>
+        <small>Verify Tacit Chain block proofs on Ethereum.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="cbtc">
+        <span class="knowledge-card-icon">₿</span>
+        <span class="knowledge-card-category">BITCOIN</span>
+        <strong>cBTC</strong>
+        <small>A Tacit asset designed for BTC exposure.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+      <button class="knowledge-card" data-concept="cusd">
+        <span class="knowledge-card-icon">$</span>
+        <span class="knowledge-card-category">ETHEREUM</span>
+        <strong>cUSD</strong>
+        <small>A collateralized debt asset.</small>
+        <span class="knowledge-card-arrow">↗</span>
+      </button>
+
+    </div>
+
+    <div class="knowledge-detail" id="knowledge-detail">
+      <span class="eyebrow" id="detail-category">PRIVACY CONCEPT</span>
+      <div class="knowledge-detail-icon" id="detail-icon">◈</div>
+      <h3 id="detail-title">Pedersen Commitments</h3>
+      <p id="detail-description">
+        A cryptographic commitment scheme that allows a value to be committed
+        to without revealing the value itself.
+      </p>
+
+      <div class="detail-divider"></div>
+
+      <span class="detail-label">WHY IT MATTERS</span>
+      <p id="detail-purpose">
+        It helps Tacit represent confidential values while preserving
+        cryptographic verification.
+      </p>
+
+      <div class="detail-connection">
+        <span>PROTOCOL CONNECTION</span>
+        <strong id="detail-connection">Confidential pool · Privacy layer</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="knowledge-disclaimer">
+    <span>ⓘ</span>
+    <p>Educational explanations. These concepts describe protocol mechanisms, not guarantees of absolute anonymity or risk-free assets.</p>
+  </div>
+
+</div>
+</section>
+
+<footer class="app-footer">
+  <span>TACIT<span class="green">.</span> PROTOCOL EXPLORER</span>
+  <span>INDEPENDENT EDUCATIONAL GUIDE · 2026</span>
+</footer>
+
+</div>
+</main>
+</div>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button class="mobile-item active" data-tab="overview"><span>◫</span><small>Home</small></button>
+  <button class="mobile-item" data-tab="architecture"><span>⌘</span><small>Layers</small></button>
+  <button class="mobile-item" data-tab="privacy"><span>◉</span><small>Privacy</small></button>
+  <button class="mobile-item" data-tab="assets"><span>◇</span><small>Assets</small></button>
+  <button class="mobile-item" data-tab="sources"><span>↗</span><small>Sources</small></button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

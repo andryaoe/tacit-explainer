@@ -84,7 +84,6 @@ const privacyData = {
 
 // Main application navigation
 function openTab(name) {
-  const panels = document.querySelectorAll(".panel");
   const navItems = document.querySelectorAll("[data-tab]");
   const titles = {
     overview: "Overview",
@@ -94,10 +93,6 @@ function openTab(name) {
     sources: "Documentation"
   };
 
-  panels.forEach(panel => {
-    panel.classList.toggle("active", panel.id === name);
-  });
-
   navItems.forEach(button => {
     button.classList.toggle("active", button.dataset.tab === name);
   });
@@ -105,7 +100,13 @@ function openTab(name) {
   document.getElementById("crumb").textContent =
     titles[name] || "Overview";
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const target = document.getElementById(name);
+  if (target) {
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 }
 
 // Sidebar and mobile navigation
@@ -1114,3 +1115,42 @@ selectNetworkNode("bitcoin");
   selectStack("bitcoin");
 
 })();
+
+
+// Automatic sidebar tracking while scrolling
+const sectionTitles = {
+  overview: "Overview",
+  architecture: "Architecture",
+  privacy: "Privacy model",
+  assets: "Assets & DeFi",
+  sources: "Documentation"
+};
+
+const sectionObserver = new IntersectionObserver(entries => {
+  const visible = entries
+    .filter(entry => entry.isIntersecting)
+    .sort((a, b) =>
+      a.boundingClientRect.top - b.boundingClientRect.top
+    );
+
+  if (!visible.length) return;
+
+  const current = visible[0].target.id;
+
+  document.querySelectorAll("[data-tab]").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === current);
+  });
+
+  const crumb = document.getElementById("crumb");
+  if (crumb) {
+    crumb.textContent = sectionTitles[current] || "Overview";
+  }
+}, {
+  rootMargin: "-20% 0px -65% 0px",
+  threshold: 0
+});
+
+Object.keys(sectionTitles).forEach(id => {
+  const section = document.getElementById(id);
+  if (section) sectionObserver.observe(section);
+});
