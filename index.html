@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f6">
+<meta name="description" content="An independent visual guide to Tacit: confidential assets on Bitcoin, Ethereum and the Tacit Chain.">
+<meta property="og:title" content="Tacit — Privacy, Explained">
+<meta property="og:description" content="Explore confidential assets across Bitcoin, Ethereum and Tacit Chain. POIDH bounty #1578.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.svg">
+<title>Tacit — Privacy, Explained</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">T</span>
+    <span>TACIT<span class="brand-dot">.</span></span>
+  </a>
+  <nav>
+    <a href="#architecture">Architecture</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#assets">Assets</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <a class="top-link" href="https://tacit.finance" target="_blank" rel="noopener">Official site ↗</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow"><span class="live-dot"></span> AN INDEPENDENT PROTOCOL EXPLAINER</div>
+  <h1>Privacy,<br><span>without leaving</span><br>the chains.</h1>
+  <p class="hero-text">
+    Tacit brings confidential assets and private DeFi to Bitcoin
+    and Ethereum — connected by zero-knowledge proofs, not a
+    traditional trusted bridge.
+  </p>
+  <div class="hero-actions">
+    <a class="button button-dark" href="#architecture">Explore the architecture ↓</a>
+    <a class="button button-light" href="https://github.com/z0r0z/tacit" target="_blank" rel="noopener">Read the source ↗</a>
+  </div>
+  <div class="hero-meta">
+    <span>BITCOIN NATIVE</span>
+    <span>ZERO-KNOWLEDGE</span>
+    <span>SELF-CUSTODY</span>
+  </div>
+</section>
+
+<section class="intro section">
+  <div class="section-label">01 / THE IDEA</div>
+  <div>
+    <h2>Three layers.<br>One connected system.</h2>
+    <p class="lead">
+      Tacit is a Bitcoin metaprotocol with a confidential Ethereum
+      pool and a separate payment rollup. Each layer has a distinct
+      job. Zero-knowledge reflection proves state between Bitcoin
+      and Ethereum.
+    </p>
+  </div>
+</section>
+
+<section class="architecture section" id="architecture">
+  <div class="section-label">02 / ARCHITECTURE</div>
+  <div class="section-heading">
+    <h2>Follow the system.</h2>
+    <p>Three connected layers, with a separate private payment chain.</p>
+  </div>
+
+  <div class="architecture-flow">
+
+    <article class="layer bitcoin">
+      <div class="layer-top">
+        <span class="layer-number">01</span>
+        <span class="layer-tag">BITCOIN L1</span>
+      </div>
+      <div class="layer-icon">₿</div>
+      <h3>Bitcoin metaprotocol</h3>
+      <p>Assets are issued and transferred inside Taproot script-path envelopes.</p>
+      <div class="layer-details">
+        <span>Taproot envelopes</span>
+        <span>Pedersen commitments</span>
+        <span>Range proofs</span>
+        <span>Indexer-validated state</span>
+      </div>
+    </article>
+
+    <div class="flow-bridge">
+      <span class="flow-line"></span>
+      <span class="flow-label">SP1 REFLECTION ↔</span>
+      <span class="flow-note">Proofs of chain state</span>
+    </div>
+
+    <article class="layer ethereum">
+      <div class="layer-top">
+        <span class="layer-number">02</span>
+        <span class="layer-tag">ETHEREUM L1</span>
+      </div>
+      <div class="layer-icon">◆</div>
+      <h3>Confidential pool</h3>
+      <p>An immutable smart contract holds private notes and verifies settlement proofs.</p>
+      <div class="layer-details">
+        <span>SP1 proofs</span>
+        <span>Private transfers</span>
+        <span>AMM & liquidity</span>
+        <span>CDP & farming</span>
+      </div>
+    </article>
+
+    <div class="flow-bridge secondary-bridge">
+      <span class="flow-line"></span>
+      <span class="flow-label">POOL INTERACTION</span>
+      <span class="flow-note">Wrap / private exit</span>
+    </div>
+
+    <article class="layer tacit-chain">
+      <div class="layer-top">
+        <span class="layer-number">03</span>
+        <span class="layer-tag">TACIT CHAIN</span>
+      </div>
+      <div class="layer-icon">◎</div>
+      <h3>Private payment rollup</h3>
+      <p>A separate zk-rollup for private TAC payments, settled on Ethereum.</p>
+      <div class="layer-details">
+        <span>Local Halo2 spends</span>
+        <span>SP1 block proofs</span>
+        <span>TAC payments</span>
+        <span>Ethereum settlement</span>
+      </div>
+    </article>
+
+  </div>
+  <p class="diagram-caption">
+    Conceptual architecture, not a transaction sequence.
+    Bitcoin ↔ Ethereum reflection is bidirectional.
+    Tacit Chain is a separate payment system connected through pool operations.
+  </p>
+</section>
+
+<section class="explainer section">
+  <div class="section-label">03 / UNDER THE HOOD</div>
+  <h2>What actually happens?</h2>
+
+  <div class="explain-grid">
+    <article>
+      <span class="small-number">01 — COMMIT</span>
+      <h3>Hide the amount</h3>
+      <p>
+        Bitcoin assets use Pedersen commitments and range proofs.
+        The amount is committed cryptographically instead of
+        being published as a plain number.
+      </p>
+    </article>
+    <article>
+      <span class="small-number">02 — VALIDATE</span>
+      <h3>Rebuild the state</h3>
+      <p>
+        Tacit envelopes live in Taproot witnesses. Bitcoin nodes
+        do not execute the metaprotocol; independent indexers
+        interpret the same Bitcoin data using Tacit's rules.
+      </p>
+    </article>
+    <article>
+      <span class="small-number">03 — PROVE</span>
+      <h3>Verify privately</h3>
+      <p>
+        The Ethereum pool verifies SP1 proofs for confidential
+        operations. Merkle notes and nullifiers track private
+        state without publishing transaction amounts.
+      </p>
+    </article>
+    <article>
+      <span class="small-number">04 — REFLECT</span>
+      <h3>Connect both chains</h3>
+      <p>
+        SP1 guests prove Bitcoin headers and Tacit state,
+        while another guest proves finalized Ethereum state.
+        The receiving chain verifies the resulting proof.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="privacy section" id="privacy">
+  <div class="section-label">04 / THE PRIVACY MODEL</div>
+  <div class="section-heading">
+    <h2>Private doesn't mean invisible.</h2>
+    <p>Understand what the protocol hides — and what it does not.</p>
+  </div>
+
+  <div class="privacy-grid">
+    <article class="privacy-card public">
+      <div class="privacy-heading">
+        <span class="status-icon">↗</span>
+        <h3>Public information</h3>
+      </div>
+      <ul>
+        <li>Bitcoin addresses and transaction graph</li>
+        <li>Bitcoin asset IDs in v1</li>
+        <li>Pool deposit and withdrawal boundaries</li>
+        <li>AMM reserves and their changes</li>
+        <li>Public Ethereum contract interactions</li>
+      </ul>
+    </article>
+    <article class="privacy-card private">
+      <div class="privacy-heading">
+        <span class="status-icon">◉</span>
+        <h3>Protected information</h3>
+      </div>
+      <ul>
+        <li>Confidential transfer amounts</li>
+        <li>Private pool note ownership linkages</li>
+        <li>Which owned note a private spend consumes</li>
+        <li>Stealth payment recipient identity</li>
+        <li>Trade sizes in supported blind batches</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="notice">
+    <strong>Important distinction</strong>
+    <p>
+      Privacy depends on the operation and the boundary.
+      Deposits and withdrawals remain observable. Some public
+      operations, reserves and trade data remain transparent.
+      A zero-knowledge proof does not make every interaction anonymous.
+    </p>
+  </div>
+</section>
+
+<section class="assets section" id="assets">
+  <div class="section-label">05 / THE ASSETS</div>
+  <h2>One ecosystem.<br>Different roles.</h2>
+
+  <div class="asset-list">
+    <article class="asset-row">
+      <div class="asset-symbol tac-symbol">TAC</div>
+      <div>
+        <h3>TAC — Native protocol asset</h3>
+        <p>
+          Issued on Bitcoin with a fixed 21 million supply
+          and zero mint authority. Its Ethereum ERC-20 form
+          is minted by the confidential pool from proven
+          Bitcoin-origin value.
+        </p>
+      </div>
+      <span class="asset-badge">21M FIXED</span>
+    </article>
+    <article class="asset-row">
+      <div class="asset-symbol">cBTC</div>
+      <div>
+        <h3>cBTC — Bitcoin-related asset</h3>
+        <p>
+          A confidential asset supported by Tacit's cBTC
+          lock and collateral mechanisms. It is not simply
+          native BTC with its transaction history erased.
+        </p>
+      </div>
+      <span class="asset-badge">CONFIDENTIAL</span>
+    </article>
+    <article class="asset-row">
+      <div class="asset-symbol">cUSD</div>
+      <div>
+        <h3>cUSD — Collateralized dollar unit</h3>
+        <p>
+          Issued through the pool's collateralized debt
+          position mechanism, subject to collateral and
+          price-feed assumptions.
+        </p>
+      </div>
+      <span class="asset-badge">CDP</span>
+    </article>
+    <article class="asset-row">
+      <div class="asset-symbol">ETH</div>
+      <div>
+        <h3>ETH & ERC-20 assets</h3>
+        <p>
+          Ethereum assets can enter the confidential pool
+          and be represented as private notes for supported
+          operations.
+        </p>
+      </div>
+      <span class="asset-badge">EVM ASSETS</span>
+    </article>
+  </div>
+</section>
+
+<section class="defi section">
+  <div class="section-label">06 / PRIVATE DEFI</div>
+  <h2>More than private transfers.</h2>
+  <p class="lead">
+    The confidential pool extends private notes into a
+    programmable financial environment.
+  </p>
+
+  <div class="defi-grid">
+    <article>
+      <span>↗</span>
+      <h3>Private sends</h3>
+      <p>Transfer confidential notes without revealing their amounts on-chain.</p>
+    </article>
+    <article>
+      <span>⇄</span>
+      <h3>Private swaps</h3>
+      <p>Trade supported assets using shielded operations and blind batch swaps.</p>
+    </article>
+    <article>
+      <span>◈</span>
+      <h3>Borrowing</h3>
+      <p>Collateralized positions support borrowing, including cUSD and TACD/TACE vaults.</p>
+    </article>
+    <article>
+      <span>⌁</span>
+      <h3>Farming</h3>
+      <p>Liquidity providers can bond positions and earn configured rewards.</p>
+    </article>
+  </div>
+  <p class="footnote">
+    Feature availability, privacy properties and collateral rules vary
+    by operation. Consult the protocol specification before interacting.
+  </p>
+</section>
+
+<section class="tacit-chain-section section">
+  <div class="section-label">07 / THE TACIT CHAIN</div>
+  <h2>Private payments.<br>Verified in batches.</h2>
+  <p class="lead">
+    Tacit Chain is not another name for the Ethereum confidential
+    pool. It is a separate validity rollup designed specifically
+    for private TAC payments.
+  </p>
+  <div class="chain-steps">
+    <div><span>01</span><strong>Local spend</strong><p>The payer creates a Halo2 spend proof on-device.</p></div>
+    <div><span>02</span><strong>Block creation</strong><p>Individual spends are assembled into a block.</p></div>
+    <div><span>03</span><strong>SP1 proof</strong><p>A block program checks the batch of spend proofs.</p></div>
+    <div><span>04</span><strong>Ethereum settlement</strong><p>TacitBlocks verifies the block proof and publishes its data.</p></div>
+  </div>
+  <div class="notice">
+    <strong>Why two proof systems?</strong>
+    <p>
+      Halo2 handles the individual private payment relation.
+      SP1 checks the block as a whole. Ethereum verifies the
+      resulting block proof. This is distinct from the
+      confidential pool's SP1 settlement and reflection programs.
+    </p>
+  </div>
+</section>
+
+<section class="tradeoffs section">
+  <div class="section-label">08 / LIMITATIONS & TRUST</div>
+  <h2>What privacy still depends on.</h2>
+  <div class="tradeoff-list">
+    <article><strong>Chain consensus</strong><p>Bitcoin and Ethereum consensus remain foundational assumptions.</p></article>
+    <article><strong>Proof systems</strong><p>Security depends on SP1, Groth16, Halo2 and the relevant cryptographic assumptions.</p></article>
+    <article><strong>Proving liveness</strong><p>Reflection advances when provers submit proofs. If nobody proves, reflected state can pause.</p></article>
+    <article><strong>Public boundaries</strong><p>Deposits, withdrawals, public reserves and Bitcoin transaction metadata can reveal information.</p></article>
+    <article><strong>Governed components</strong><p>Some periphery functions, collateral parameters and price feeds have governance or external dependencies.</p></article>
+    <article><strong>Indexer agreement</strong><p>Bitcoin metaprotocol state requires correct independent indexing of the underlying chain.</p></article>
+  </div>
+</section>
+
+<section class="sources section" id="sources">
+  <div class="section-label">09 / PRIMARY SOURCES</div>
+  <h2>Read beyond the summary.</h2>
+  <p class="lead">
+    This explainer is based on Tacit's published technical
+    materials. The repository specification and implementation
+    should take priority over simplified descriptions.
+  </p>
+
+  <div class="source-list">
+    <a href="https://tacit.finance" target="_blank" rel="noopener"><span>01</span><strong>Tacit official website</strong><span>↗</span></a>
+    <a href="https://github.com/z0r0z/tacit" target="_blank" rel="noopener"><span>02</span><strong>GitHub repository</strong><span>↗</span></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/SPEC.md" target="_blank" rel="noopener"><span>03</span><strong>Protocol specification — SPEC.md</strong><span>↗</span></a>
+    <a href="https://tacit.finance/tacit-v1" target="_blank" rel="noopener"><span>04</span><strong>Tacit V1 whitepaper</strong><span>↗</span></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/docs/TAC.md" target="_blank" rel="noopener"><span>05</span><strong>TAC token documentation</strong><span>↗</span></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/docs/TACIT-BLOCKS.md" target="_blank" rel="noopener"><span>06</span><strong>Tacit Chain specification</strong><span>↗</span></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/docs/DEPLOYMENTS.md" target="_blank" rel="noopener"><span>07</span><strong>Contract deployments</strong><span>↗</span></a>
+    <a href="https://github.com/z0r0z/tacit/blob/main/audit/AUDITS.md" target="_blank" rel="noopener"><span>08</span><strong>Security reviews & audits</strong><span>↗</span></a>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="eyebrow">THE BIG PICTURE</div>
+  <h2>Confidential assets.<br><span>Verifiable state.</span></h2>
+  <p>
+    Tacit explores a different way to build private financial
+    applications — using Bitcoin for asset issuance, Ethereum
+    for programmable confidential finance, and zero-knowledge
+    proofs to connect verifiable state.
+  </p>
+  <a class="button button-dark" href="https://tacit.finance" target="_blank" rel="noopener">Explore Tacit ↗</a>
+</section>
+
+</main>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-mark">T</span><span>TACIT<span class="brand-dot">.</span></span></a>
+  <p>Independent educational explainer. Not an official Tacit product.</p>
+  <div class="footer-links">
+    <a href="https://poidh.xyz/base/bounty/1578" target="_blank" rel="noopener">POIDH Bounty #1578 ↗</a>
+    <a href="https://github.com/z0r0z/tacit" target="_blank" rel="noopener">Protocol source ↗</a>
+  </div>
+  <small>© 2026 · Built for public understanding.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
